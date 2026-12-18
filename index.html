@@ -176,6 +176,8 @@ button:focus-visible, input:focus-visible{outline:3px solid #2f8cff;outline-offs
 .qd-foot{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;padding-bottom:calc(8px + env(safe-area-inset-bottom));}
 .qd-foot-note{font-size:12px;color:#5b6573;}
 .qd-reset{min-height:44px;padding:0 12px;border-radius:6px;border:1px solid #e0b4b4;background:#fff;color:#A32626;font-weight:700;font-size:13px;cursor:pointer;}
+.qd-btns{display:flex;gap:8px;flex:none;}
+.qd-hub{min-height:44px;padding:0 12px;border-radius:6px;border:1px solid #b9c4d2;background:#fff;color:#1b2836;font-weight:700;font-size:13px;cursor:pointer;}
 
 /* ============ MODAL ============ */
 .modal{width:min(470px,100%);background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 18px 52px rgba(0,0,0,.4);}
@@ -938,7 +940,8 @@ function viewHub(){
       '<p class="hub-note">회차·교시·유형을 선택하면 국시원 CBT와 같은 화면으로 90분 시험이 시작됩니다. ' +
       '답안은 시험지별로 따로 저장되어 여러 회차를 번갈아 풀어도 섞이지 않습니다.<br>' +
       'PC 모드는 넓은 화면(가로 760px 이상)에 맞춘 2단·답안 표기란 배치이고, 모바일은 핸드폰 화면에 맞춘 배치입니다. ' +
-      '자동은 기기 화면 크기에 맞춰 알아서 전환됩니다.</p>' +
+      '자동은 기기 화면 크기에 맞춰 알아서 전환됩니다.<br>' +
+      '39회 오후 2종은 올려 주신 문제지가 38회 오후와 같은 자료여서 넣지 않았고, 40회 오전 징수형·41회 오후 홀수형은 문제지가 없어 비어 있습니다.</p>' +
     '</div></main></div>';
 }
 function viewStart(){
@@ -1129,7 +1132,7 @@ function dialogHTML(){
         '</div>' +
         '<div class="qd-grid">' + grid + '</div>' +
       '</div>' +
-      (review ? '' : '<div class="qd-foot"><span class="qd-foot-note">답안과 체크 표시는 선택 즉시 자동 저장됩니다.</span><button type="button" class="qd-reset" data-act="reset-confirm">시험 초기화</button></div>') +
+      (review ? '' : '<div class="qd-foot"><span class="qd-foot-note">답안과 체크 표시는 선택 즉시 자동 저장됩니다.</span><span class="qd-btns"><button type="button" class="qd-hub" data-act="hub">회차 목록</button><button type="button" class="qd-reset" data-act="reset-confirm">시험 초기화</button></span></div>') +
     '</div>' +
   '</div>';
 }
